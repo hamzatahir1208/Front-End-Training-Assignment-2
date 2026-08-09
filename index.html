@@ -11,7 +11,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
         rel="stylesheet">
 
     <!-- Bootstrap 5 CSS -->
@@ -19,6 +21,8 @@
 
     <!-- FontAwesome 6 for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
@@ -28,6 +32,348 @@
 
     <!-- Main Background Wrapper -->
 
+    <div class="wrapper">
+        <form action class="wizard clearfix" id="wizard" role="application">
+            <div class="steps clearfix">
+                <ul role="tablist">
+                    <li role="tab" aria-disabled="false" class="first current" aria-selected="true">
+                        <a id="wizard-t-1" href="#wizard-h-0" aria-controls="wizard-p-1">
+                            <span class="current-info audible">current step: </span>
+                            <span class="number">1.</span>
+                            <img src="images/steps/step-1-active.png" alt="">
+                            <span class="step-order">Step 01</span>
+                        </a>
+                        <img src="images/steps/step-arrow.png" alt="" class="step-arrow">
+                    </li>
+                    <li role="tab" aria-disabled="false" class="first current" aria-selected="true">
+                        <a id="wizard-t-2" href="#wizard-h-1" aria-controls="wizard-p-2">
+                            <span class="current-info audible">current step: </span>
+                            <span class="number">2.</span>
+                            <img src="images/steps/step-2.png" alt="">
+                            <span class="step-order">Step 02</span>
+                        </a>
+                        <img src="images/steps/step-arrow.png" alt="" class="step-arrow">
+                    </li>
+                    <li role="tab" aria-disabled="false" class="first current" aria-selected="true">
+                        <a id="wizard-t-3" href="#wizard-h-2" aria-controls="wizard-p-3">
+                            <span class="current-info audible">current step: </span>
+                            <span class="number">3.</span>
+                            <img src="images/steps/step-3.png" alt="">
+                            <span class="step-order">Step 03</span>
+                        </a>
+                        <img src="images/steps/step-arrow.png" alt="" class="step-arrow">
+                    </li>
+                    <li role="tab" aria-disabled="false" class="first current" aria-selected="true">
+                        <a id="wizard-t-4" href="#wizard-h-3" aria-controls="wizard-p-4">
+                            <span class="current-info audible">current step: </span>
+                            <span class="number">4.</span>
+                            <img src="images/steps/step-4.png" alt="">
+                            <span class="step-order">Step 04</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+            <div class="clearfix">
+                <!-- STEP 1: BASIC DETAILS -->
+                <div class="form-step-panel active" id="step-1">
+                    <h3 class="step-title">BASIC DETAILS</h3>
+
+                    <div class="row g-3">
+                        <!-- First Name -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="text" name="firstName" id="firstName" class="form-control-custom"
+                                    placeholder="First Name" required>
+                                <span class="input-icon"><i class="zmdi zmdi-account"></i></span>
+                                <div class="invalid-feedback-custom">First Name is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="text" name="lastName" id="lastName" class="form-control-custom"
+                                    placeholder="Last Name" required>
+                                <span class="input-icon"><i class="zmdi zmdi-account"></i></span>
+                                <div class="invalid-feedback-custom">Last Name is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- Email ID -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="email" name="email" id="email" class="form-control-custom"
+                                    placeholder="Email ID" required>
+                                <span class="input-icon"><i class="zmdi zmdi-email"></i></span>
+                                <div class="invalid-feedback-custom">Please enter a valid email.</div>
+                            </div>
+                        </div>
+
+                        <!-- Your User ID -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="text" name="userId" id="userId" class="form-control-custom"
+                                    placeholder="Your User ID" required>
+                                <span class="input-icon"><i class="zmdi zmdi-account-box-o"></i></span>
+                                <div class="invalid-feedback-custom">User ID is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- Country -->
+                        <div class="col-md-6 col-lg-6">
+                            <div class="input-container">
+                                <input type="text" name="country" id="country" class="form-control-custom"
+                                    placeholder="Country" required>
+                                <span class="input-icon"><i class="zmdi zmdi-map"></i></span>
+                                <div class="invalid-feedback-custom">Country is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- State -->
+                        <div class="col-md-3 col-lg-3">
+                            <div class="input-container">
+                                <input type="text" name="state" id="state" class="form-control-custom"
+                                    placeholder="State" required>
+                                <span class="input-icon"><i class="zmdi zmdi-pin"></i></span>
+                                <div class="invalid-feedback-custom">State is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-md-3 col-lg-3">
+                            <div class="input-container">
+                                <input type="text" name="city" id="city" class="form-control-custom" placeholder="City"
+                                    required>
+                                <span class="input-icon"><i class="zmdi zmdi-pin-drop"></i></span>
+                                <div class="invalid-feedback-custom">City is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="tel" name="phone" id="phone" class="form-control-custom"
+                                    placeholder="Phone Number" required>
+                                <span class="input-icon"><i class="zmdi zmdi-smartphone-android"></i></span>
+                                <div class="invalid-feedback-custom">Phone number is required.</div>
+                            </div>
+                        </div>
+
+                        <!-- Reference Coder -->
+                        <div class="col-md-6">
+                            <div class="input-container">
+                                <input type="password" name="referenceCoder" id="referenceCoder"
+                                    class="form-control-custom" placeholder="Reference Coder" required>
+                                <span class="input-icon toggle-password" style="cursor: pointer;">
+                                    <i class="zmdi zmdi-eye" id="toggleRefEye"></i></span>
+                                <div class="invalid-feedback-custom">Reference Coder code is required.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: PASSWORD CHANGE -->
+                <div class="form-step-panel" id="step-2">
+                    <h3 class="step-title">PASSWORD CHANGE</h3>
+
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-12">
+
+                            <!-- Current Password -->
+                            <div class="input-container mb-4">
+                                <input type="password" name="currentPassword" id="currentPassword"
+                                    class="form-control-custom" placeholder="Current Password" required>
+                                <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
+                                <div class="invalid-feedback-custom">Current Password is required.</div>
+                            </div>
+
+                            <!-- Enter the Current Password -->
+                            <div class="input-container mb-4">
+                                <input type="password" name="confirmCurrentPassword" id="confirmCurrentPassword"
+                                    class="form-control-custom" placeholder="Enter the Current Password" required>
+                                <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
+                                <div class="invalid-feedback-custom">Passwords must match.</div>
+                            </div>
+
+                            <!-- New Password -->
+                            <div class="input-container mb-4">
+                                <input type="password" name="newPassword" id="newPassword" class="form-control-custom"
+                                    placeholder="New Password" required>
+                                <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
+                                <div class="invalid-feedback-custom">New password is required (min 6
+                                    characters).</div>
+                            </div>
+
+                            <!-- Confirm New Password -->
+                            <div class="input-container mb-2">
+                                <input type="password" name="confirmNewPassword" id="confirmNewPassword"
+                                    class="form-control-custom" placeholder="Confirm New Password" required>
+                                <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
+                                <div class="invalid-feedback-custom">New passwords must match.</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: MY CART -->
+                <div class="form-step-panel" id="step-3">
+                    <h3 class="step-title" style="margin-bottom: 15px;">MY CART</h3>
+
+                    <div class="table-responsive">
+                        <table class="table table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col"></th>
+                                    <th scope="col">Product Detail</th>
+                                    <th scope="col" class="text-center">Quantity</th>
+                                    <th scope="col" class="text-center">Total Price</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+
+                                <!-- Cherry Row -->
+                                <tr class="cart-item" data-price="35.00" data-id="cherry">
+                                    <td class="product-thumb">
+                                        <!-- <div class="align-items-center"> -->
+                                        <div class="item-thumb">
+                                            <img src="images/item-1.jpg" class="" alt="">
+                                        </div>
+                                        <!-- </div> -->
+                                    </td>
+                                    <td class="product-detail">
+                                        <div>
+                                            <a href="#">Cherry</a>
+                                            <span>$</span>
+                                            <span>35</span>
+                                        </div>
+                                    </td>
+                                    <td class="product-quantity" data-title="Quantity">
+                                        <div class="quantity">
+                                            <span class="plus">+</span>
+                                            <input type="number" id="quantity_5b4f198d958e1" class="input-text qty text"
+                                                step="1" min="0" max=""
+                                                name="cart[5934c1ec0cd31e12bd9084d106bc2e32][qty]" value="1" title="Qty"
+                                                size="4" pattern="[0-9]*" inputmode="numeric">
+                                            <span class="minus">-</span>
+                                        </div>
+                                    </td>
+                                    <td class="total-price">
+                                        <span>$ 70</span>
+                                    </td>
+                                    <td class="product-remove">
+                                        <a href="#">
+                                            <i class="zmdi zmdi-close-circle-o"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <!-- Mango Row -->
+                                <tr class="cart-item" data-price="20.35" data-id="mango">
+                                    <td class="product-thumb">
+                                        <!-- <div class="align-items-center"> -->
+                                        <div class="item-thumb">
+                                            <img src="images/item-2.jpg" class="" alt="">
+                                        </div>
+                                        <!-- </div> -->
+                                    </td>
+                                    <td class="product-detail">
+                                        <div>
+                                            <a href="#">Mango</a>
+                                            <span>$</span>
+                                            <span>20.35</span>
+                                        </div>
+                                    </td>
+                                    <td class="product-quantity" data-title="Quantity">
+                                        <div class="quantity">
+                                            <span class="plus">+</span>
+                                            <input type="text" id="quantity_5b4f198d958e1" class="input-text qty text"
+                                                step="1" min="0" max=""
+                                                name="cart[5934c1ec0cd31e12bd9084d106bc2e32][qty]" value="1" title="Qty"
+                                                size="4" pattern="[0-9]*" inputmode="numeric">
+                                            <span class="minus">-</span>
+                                        </div>
+                                    </td>
+                                    <td class="total-price">
+                                        <span>$ 20</span>
+                                    </td>
+                                    <td class="product-remove">
+                                        <a href="#">
+                                            <i class="zmdi zmdi-close-circle-o"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Cart Totals -->
+                <div class="form-step-panel " id="step-4">
+                    <h3>Cart Totals</h3>
+                    <div class="cart_totals">
+                        <table cellspacing="0" class="shop_table shop_table_responsive">
+                            <tbody><tr class="cart-subtotal">
+                                <th>Subtotal</th>
+                                <td data-title="Subtotal">
+                                    <span class="woocommerce-Price-amount amount">
+                                        <span class="woocommerce-Price-currencySymbol">$</span>110.00
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="cart-subtotal shipping">
+                                <th>Shipping:</th>
+                                <td data-title="Subtotal">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="radio" name="shipping" checked=""> Free Shipping
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="shipping"> Local pickup: <span>$</span><span>0.00</span>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                    </div>
+                                    <span>Calculate shipping</span>
+                                </td>
+                            </tr>
+                            <tr class="cart-subtotal">
+                                <th>Service <span>(estimated for Vietnam)</span></th>
+                                <td data-title="Subtotal">
+                                    <span class="woocommerce-Price-amount amount">
+                                        <span class="woocommerce-Price-currencySymbol">$</span>5.60
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="order-total border-0">
+                                <th>Total</th>
+                                <td data-title="Total">
+                                    <span class="woocommerce-Price-amount amount">
+                                        <span class="woocommerce-Price-currencySymbol">$</span>64.69
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody></table>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <!-- Form Actions / Navigation Buttons -->
+            <div class="actions ">
+                <ul role="menu" aria-label="Pagination" class="actions-ul d-flex justify-content-between">
+                    <li class="back-btn-li"><a href="#previous" class="back-btn" role="menuitem">Back</a></li>
+                    <li class="continue-btn-li"><a href="#next" class="continue-btn" role="menuitem">Continue</a></li>
+                    <li class="finish-btn-li d-none "><a href="#finish" class="finish-btn " role="menuitem">Proceed to checkout</a></li>
+                </ul>
+            </div>
+        </form>
+    </div>
 
     <!-- Bootstrap 5 JS Bundle (with Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -36,7 +382,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- Custom JS -->
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>

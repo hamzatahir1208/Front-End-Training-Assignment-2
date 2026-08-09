@@ -1,3 +1,507 @@
 /* Body  */
 
+/* --- Import Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+/* --- Reset & Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #f6f5f3;
+    background-image: url('/images/form-wizard-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #999;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
 /* Form */
+
+.wrapper {
+    width: 826px;
+    height: 620px;
+    padding: 63px 90px 0;
+    background: #fff;
+}
+
+.wizard {
+    position: relative;
+}
+
+.steps ul {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.steps ul li {
+    margin-right: 10.8%;
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+}
+
+.steps .current-info,
+.steps .number {
+    display: none;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.steps ul li .step-order {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #666;
+    margin-top: 13px;
+}
+
+.steps ul li .step-arrow {
+    position: absolute;
+    top: 32%;
+    left: 113%;
+    max-width: 57%;
+}
+
+.steps ul li:last-child {
+    margin-right: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ul {
+    margin: 0;
+}
+
+h3 {
+    font-size: 20px;
+    color: #333;
+    text-transform: uppercase;
+    text-align: center;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 29px;
+    font-weight: 900;
+}
+
+/* --- Form Panels --- */
+.form-step-panel {
+    display: none;
+}
+
+.form-step-panel.active {
+    display: block;
+    animation: slideFadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Input Fields Styles --- */
+.input-container {
+    position: relative;
+    width: 100%;
+    padding-inline: 2px;
+}
+
+.form-control-custom {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #e6e6e6;
+    background: none;
+    padding: 0 35px 0 19px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #999;
+    margin-bottom: 3px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-control-custom::placeholder {
+    color: #b5b5b5;
+    font-weight: 400;
+}
+
+.form-control-custom:focus {
+    background-color: #fff;
+    border-color: #8cb64d;
+    /* box-shadow: 0 0 0 4px rgba(140, 182, 77, 0.12); */
+}
+
+.input-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    color: #999;
+    transition: color 0.3s ease;
+    transform: translateY(-50%);
+    font-size: 16px;
+}
+
+.form-control-custom:focus {
+    color: #8cb64d;
+}
+
+/* --- Validation Styles --- */
+.invalid-feedback-custom {
+    display: none;
+    color: #dc3545;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 5px;
+    padding-left: 3px;
+    animation: errorSlideIn 0.2s ease-out forwards;
+}
+
+.input-container.has-error .form-control-custom {
+    border-color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.02);
+}
+
+.input-container.has-error .input-icon {
+    color: #dc3545;
+}
+
+.input-container.has-error .invalid-feedback-custom {
+    display: block;
+}
+
+@keyframes errorSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* --- Navigation Buttons --- */
+.actions {
+    margin-top: 30px;
+}
+
+/* .actions ul {
+    display: flex;
+    justify-content: space-between;
+} */
+
+.back-btn {
+    width: 97px;
+}
+
+.continue-btn {
+    width: 132px;
+}
+.finish-btn{
+    width: 230px
+}
+.actions li a {
+    border: none;
+    display: inline-flex;
+    height: 42px;
+    /* width: 132px; */
+    align-items: center;
+    color: #fff;
+    cursor: pointer;
+    background: #8eb852;
+    text-transform: uppercase;
+    justify-content: center;
+    letter-spacing: 1px;
+    font-size: 15px;
+    border-radius: 3px;
+}
+
+.actions li a:hover {
+    background: #a1d153;
+}
+
+
+/* --- Table Customization (Step 3: Cart) --- */
+
+
+.table-custom {
+    width: 100%;
+    font-size: 15px;
+    margin-bottom: 0;
+    /* border-collapse: separate; */
+    /* border-spacing: 0 16px; */
+    /* margin-top: -16px; */
+}
+
+.table-custom thead th {
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    color: #666;
+    /* text-transform: uppercase; */
+    /* letter-spacing: 1.5px; */
+    padding: 9px 0 7px 0;
+    margin: 0;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.table-custom tbody tr {
+    border-bottom: 1px solid #ebebeb;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+.table-custom tbody tr:last-child {
+    border-bottom: none !important;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f5f5f5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.table-custom tbody td {
+    border: none;
+    padding: 13px 0px;
+}
+
+.table-custom tr:last-child td {
+    padding-bottom: 0px;
+}
+
+.table-custom tbody tr td:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.table-custom tbody tr td:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Product styling inside table */
+.product-thumb {
+    width: 17.49%;
+}
+
+.item-thumb {
+    display: inline-block;
+    border: 1px solid #e6e6e6;
+}
+
+.product-detail {
+    width: 22.45%;
+}
+
+.product-detail a {
+    font-weight: 700;
+    color: #666;
+    display: block;
+    margin: 0 0 4px;
+}
+
+.product-detail span {
+    color: #999;
+}
+
+/* Quantity Controller */
+
+.product-quantity {
+    width: 16.25%;
+}
+
+.product-quantity .quantity {
+    display: inline-block;
+    width: 105px;
+    height: 36px;
+    background: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-quantity span {
+    cursor: pointer;
+    display: inline-block;
+    flex-grow: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+.product-quantity input {
+    border: none;
+    padding: 0;
+    width: 17px;
+    font-size: 15px;
+    color: #666;
+    background: none;
+    text-align: center;
+    --moz-appearance: textfield;
+
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.total-price {
+    width: 39.78%;
+    text-align: center;
+}
+
+.total-price span {
+    font-weight: 700;
+    color: #92c752;
+}
+
+.product-remove {
+    width: 4.03%;
+    text-align: right;
+
+}
+
+.product-remove i {
+    color: #333;
+}
+
+.product-remove a:hover {
+    color: #c93b3b;
+}
+
+
+/* --- Cart Totals Panel (Step 4) --- */
+.cart_totals {
+    font-size: 15px;
+    color: #666;
+    width: 66.56%;
+    margin: auto;
+    margin-bottom: 31px;
+}
+
+.cart_totals table {
+    width: 100%;
+}
+
+.cart_totals th,
+.cart_totals td {
+    padding: 11px 0;
+    vertical-align: top;
+    text-align: left;
+}
+
+.cart_totals th {
+    font-weight: 700;
+    color: #333;
+    text-align: left;
+    width: 65.81%;
+}
+
+.cart_totals th span {
+    color: #999;
+    font-size: 14px;
+}
+
+.cart_totals .order-total th,
+.cart_totals .order-total td {
+    padding: 12px 0;
+    color: #333;
+    font-family: "Lato-Bold";
+}
+
+
+.checkbox label {
+    padding-left: 21px;
+    cursor: pointer;
+    display: block;
+    position: relative;
+    margin-bottom: 13px;
+}
+
+.checkbox label span {
+    font-weight: 700;
+}
+
+.checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+.checkbox .checkmark {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    height: 13px;
+    width: 13px;
+    border-radius: 50%;
+    border: 1px solid #999;
+}
+
+.checkbox .checkmark::after {
+    content: "";
+    top: 2px;
+    left: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #999;
+    position: absolute;
+    display: none;
+}
+
+
+/* utils */
+.gap {
+    margin-right: 1.25rem !important;
+    margin-bottom: 1.25rem !important;
+}
