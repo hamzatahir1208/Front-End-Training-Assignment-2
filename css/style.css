@@ -30,14 +30,22 @@ body {
 /* Form */
 
 .wrapper {
-    width: 826px;
-    height: 620px;
+    width: min(826px, 100%);
+    height: min(620px, 100vh);
     padding: 63px 90px 0;
     background: #fff;
 }
 
 .wizard {
     position: relative;
+    width: 100%;
+    max-width: 100%;
+}
+
+.steps,
+.form-content,
+.form-actions {
+    max-width: 100%;
 }
 
 .steps ul {
@@ -120,19 +128,6 @@ h3 {
 
 .form-step-panel.active {
     display: block;
-    animation: slideFadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-@keyframes slideFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 
@@ -238,7 +233,7 @@ h3 {
     width: 132px;
 }
 .finish-btn{
-    width: 230px
+    width: 234px
 }
 .actions li a {
     border: none;
@@ -426,6 +421,7 @@ input::-webkit-inner-spin-button {
 
 .cart_totals table {
     width: 100%;
+    line-height: normal;
 }
 
 .cart_totals th,
@@ -451,7 +447,7 @@ input::-webkit-inner-spin-button {
 .cart_totals .order-total td {
     padding: 12px 0;
     color: #333;
-    font-family: "Lato-Bold";
+    font-weight: 700;
 }
 
 

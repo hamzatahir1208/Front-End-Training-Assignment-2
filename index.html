@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorlib Wizard 8 - Registration Form</title>
+    <title>Colorlib Wizard </title>
 
     <meta name="description" content="Checkout wizard ">
 
@@ -162,7 +162,7 @@
 
                         <!-- Reference Coder -->
                         <div class="col-md-6">
-                            <div class="input-container">
+                            <div class="input-container ">
                                 <input type="password" name="referenceCoder" id="referenceCoder"
                                     class="form-control-custom" placeholder="Reference Coder" required>
                                 <span class="input-icon toggle-password" style="cursor: pointer;">
@@ -181,7 +181,7 @@
                         <div class="col-12">
 
                             <!-- Current Password -->
-                            <div class="input-container mb-4">
+                            <div class="input-container mb-3">
                                 <input type="password" name="currentPassword" id="currentPassword"
                                     class="form-control-custom" placeholder="Current Password" required>
                                 <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
@@ -189,7 +189,7 @@
                             </div>
 
                             <!-- Enter the Current Password -->
-                            <div class="input-container mb-4">
+                            <div class="input-container mb-3">
                                 <input type="password" name="confirmCurrentPassword" id="confirmCurrentPassword"
                                     class="form-control-custom" placeholder="Enter the Current Password" required>
                                 <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
@@ -197,7 +197,7 @@
                             </div>
 
                             <!-- New Password -->
-                            <div class="input-container mb-4">
+                            <div class="input-container mb-3">
                                 <input type="password" name="newPassword" id="newPassword" class="form-control-custom"
                                     placeholder="New Password" required>
                                 <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
@@ -206,7 +206,7 @@
                             </div>
 
                             <!-- Confirm New Password -->
-                            <div class="input-container mb-2">
+                            <div class="input-container mb-0">
                                 <input type="password" name="confirmNewPassword" id="confirmNewPassword"
                                     class="form-control-custom" placeholder="Confirm New Password" required>
                                 <span class="input-icon"><i class="zmdi zmdi-lock-open"></i></span>
@@ -245,18 +245,17 @@
                                     </td>
                                     <td class="product-detail">
                                         <div>
-                                            <a href="#">Cherry</a>
+                                            <a href="#" class="product-name">Cherry</a>
                                             <span>$</span>
-                                            <span>35</span>
+                                            <span class="price">35</span>
                                         </div>
                                     </td>
                                     <td class="product-quantity" data-title="Quantity">
                                         <div class="quantity">
                                             <span class="plus">+</span>
-                                            <input type="number" id="quantity_5b4f198d958e1" class="input-text qty text"
-                                                step="1" min="0" max=""
-                                                name="cart[5934c1ec0cd31e12bd9084d106bc2e32][qty]" value="1" title="Qty"
-                                                size="4" pattern="[0-9]*" inputmode="numeric">
+                                            <input type="number" id="quantity" class="input-text qty text" step="1"
+                                                min="0" max="" name="qty" value="1" title="Qty" size="4"
+                                                pattern="[0-9]*" inputmode="numeric">
                                             <span class="minus">-</span>
                                         </div>
                                     </td>
@@ -283,7 +282,7 @@
                                         <div>
                                             <a href="#">Mango</a>
                                             <span>$</span>
-                                            <span>20.35</span>
+                                            <span class="price">20.35</span>
                                         </div>
                                     </td>
                                     <td class="product-quantity" data-title="Quantity">
@@ -316,47 +315,50 @@
                     <h3>Cart Totals</h3>
                     <div class="cart_totals">
                         <table cellspacing="0" class="shop_table shop_table_responsive">
-                            <tbody><tr class="cart-subtotal">
-                                <th>Subtotal</th>
-                                <td data-title="Subtotal">
-                                    <span class="woocommerce-Price-amount amount">
-                                        <span class="woocommerce-Price-currencySymbol">$</span>110.00
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr class="cart-subtotal shipping">
-                                <th>Shipping:</th>
-                                <td data-title="Subtotal">
-                                    <div class="checkbox">
-                                        <label>
-                                            <input type="radio" name="shipping" checked=""> Free Shipping
-                                            <span class="checkmark"></span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="shipping"> Local pickup: <span>$</span><span>0.00</span>
-                                            <span class="checkmark"></span>
-                                        </label>
-                                    </div>
-                                    <span>Calculate shipping</span>
-                                </td>
-                            </tr>
-                            <tr class="cart-subtotal">
-                                <th>Service <span>(estimated for Vietnam)</span></th>
-                                <td data-title="Subtotal">
-                                    <span class="woocommerce-Price-amount amount">
-                                        <span class="woocommerce-Price-currencySymbol">$</span>5.60
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr class="order-total border-0">
-                                <th>Total</th>
-                                <td data-title="Total">
-                                    <span class="woocommerce-Price-amount amount">
-                                        <span class="woocommerce-Price-currencySymbol">$</span>64.69
-                                    </span>
-                                </td>
-                            </tr>
-                        </tbody></table>
+                            <tbody>
+                                <tr class="cart-subtotal">
+                                    <th>Subtotal</th>
+                                    <td data-title="Subtotal">
+                                        <span class="amount">
+                                            <span id="summarySubtotal">$</span>110.00
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="cart-subtotal shipping">
+                                    <th>Shipping:</th>
+                                    <td data-title="Subtotal">
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="radio" name="shipping" value="0" checked> Free Shipping
+                                                <span class="checkmark"></span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="shipping" value="0"> Local pickup:
+                                                <span>$</span><span>0.00</span>
+                                                <span class="checkmark"></span>
+                                            </label>
+                                        </div>
+                                        <span>Calculate shipping</span>
+                                    </td>
+                                </tr>
+                                <tr class="cart-subtotal">
+                                    <th>Service <span>(estimated for Vietnam)</span></th>
+                                    <td data-title="Subtotal">
+                                        <span class=" amount" id="summaryService">
+                                            <span >$</span>5.60
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="order-total border-0">
+                                    <th>Total</th>
+                                    <td data-title="Total">
+                                        <span id="summaryTotal">
+                                            <span>$</span>64.69
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
                 </div>
@@ -369,7 +371,8 @@
                 <ul role="menu" aria-label="Pagination" class="actions-ul d-flex justify-content-between">
                     <li class="back-btn-li"><a href="#previous" class="back-btn" role="menuitem">Back</a></li>
                     <li class="continue-btn-li"><a href="#next" class="continue-btn" role="menuitem">Continue</a></li>
-                    <li class="finish-btn-li d-none "><a href="#finish" class="finish-btn " role="menuitem">Proceed to checkout</a></li>
+                    <li class="finish-btn-li d-none "><a href="#finish" class="finish-btn " role="menuitem">Proceed to
+                            checkout</a></li>
                 </ul>
             </div>
         </form>
