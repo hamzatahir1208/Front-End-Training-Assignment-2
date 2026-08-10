@@ -1,9 +1,10 @@
+import { submitCheckout } from "./services/checkoutService.js";
+
 $(document).ready(() => {
 
     let currentStep = 1;
     const maxStep = 4;
 
-    // Animation duration
     const fadeDuration = 300;
 
     function renderForm(targetStep) {
@@ -17,24 +18,17 @@ $(document).ready(() => {
         const $currentForm = $("#step-" + previousStep);
         const $nextForm = $("#step-" + targetStep);
 
-        // Prevent multiple animations from overlapping
-        $(".form-step-panel").stop(true, true);
+        $("#wizard-t-" + previousStep).find("img").attr("src", "assets/images/steps/step-" + previousStep + ".png");
 
-        // Current step image normal
+        currentStep = targetStep;
 
-        $("#wizard-t-" + previousStep).find("img").attr("src", "images/steps/step-" + previousStep + ".png");
+        $("#wizard-t-" + currentStep).find("img").attr("src", "assets/images/steps/step-" + currentStep + "-active.png");
 
-        // Current form fade out
 
         $currentForm.stop(true, true).fadeOut(fadeDuration, function () {
 
-            // Current form se active remove
             $(this).removeClass("active");
 
-            // Current step update
-            currentStep = targetStep;
-
-            // Buttons show / hide
             if (currentStep === maxStep) {
 
                 $(".finish-btn-li").removeClass("d-none");
@@ -52,14 +46,7 @@ $(document).ready(() => {
                 $(".actions-ul").removeClass("justify-content-center").addClass("justify-content-between");
             }
 
-            // New form show + fade in
-
             $nextForm.stop(true, true).addClass("active").hide().fadeIn(fadeDuration);
-
-
-            // New step image active
-
-            $("#wizard-t-" + currentStep).find("img").attr("src", "images/steps/step-" + currentStep + "-active.png");
 
         });
     }
@@ -74,9 +61,14 @@ $(document).ready(() => {
             $(this).attr("id").split("-").pop()
         );
 
-        // if (validateStep(currentStep)){
+        if (currentStep == 1) {
+            if (validatefeilds()) {
+                renderForm(targetStep);
+            }
+        }
+        else {
             renderForm(targetStep);
-        // }
+        }
     });
 
     // Back button
@@ -98,7 +90,13 @@ $(document).ready(() => {
         e.preventDefault();
 
         if (currentStep < maxStep) {
-            renderForm(currentStep + 1);
+            if (currentStep == 1) {
+                if (validatefeilds()) {
+                    renderForm(currentStep + 1);
+                }
+            } else {
+                renderForm(currentStep + 1);
+            }
         }
     });
 
@@ -122,12 +120,14 @@ $(document).ready(() => {
 
         if ($input.attr("type") === "password") {
             $input.attr("type", "text");
+            $icon.removeClass("zmdi-eye").addClass("zmdi-eye-off");
         } else {
             $input.attr("type", "password");
+            $icon.removeClass("zmdi-eye-off").addClass("zmdi-eye");
         }
     });
 
-    // 4. Cart Logic (Step 3)
+    // Cart Logic
 
     // Quantity Increment
     $(document).on("click", ".plus", function () {
@@ -156,6 +156,22 @@ $(document).ready(() => {
 
             updateItemTotalPrice($(this).closest(".cart-item"), qty);
         }
+    });
+
+
+    // Direct input change
+    $(document).on("change", ".qty", function () {
+        const $input = $(this);
+
+        let qty = parseInt($input.val()) || 1;
+
+        if (qty < 1) {
+            qty = 1;
+        }
+
+        $input.val(qty);
+
+        updateItemTotalPrice($input.closest(".cart-item"), qty);
     });
 
 
@@ -199,12 +215,11 @@ $(document).ready(() => {
         calculateTotals();
     }
 
-
+    // Sum all cart items
     function calculateTotals() {
 
         let subtotal = 0;
 
-        // Sum all cart items
         $(".cart-item").each(function () {
 
             const price = parseFloat($(this).data("price")) || 0;
@@ -213,18 +228,14 @@ $(document).ready(() => {
             subtotal += price * qty;
         });
 
-        // Update subtotal
         $("#summarySubtotal").text("$" + subtotal.toFixed(2));
 
-        // Shipping
         const shipping = parseFloat($("input[name='shipping']:checked").val()) || 0;
 
-        // Service fee
-        const service = subtotal > 0 ? 5.60 : 0;
+        const service = subtotal > 0 ? parseFloat($("#summaryService").text()) : 0;
 
-        $("#summaryService").text("$" + service.toFixed(2));
+        $("#summaryService").text(service.toFixed(2));
 
-        // Grand total
         const total = subtotal + shipping + service;
 
         $("#summaryTotal").text("$" + total.toFixed(2));
@@ -243,7 +254,6 @@ $(document).ready(() => {
     });
 
     function submitWizardForm() {
-        // Collect personal information
         const personalData = {
             firstName: $("#firstName").val().trim(),
             lastName: $("#lastName").val().trim(),
@@ -256,17 +266,16 @@ $(document).ready(() => {
             referenceCoderCode: $("#referenceCoder").val().trim()
         };
 
-        // Collect security password details
         const securityData = {
-            newPasswordHashed: "*".repeat($("#newPassword").val().length)
+            currentPassword: $("#currentPassword").val(),
+            newPassword: $("#newPassword").val()
         };
 
-        // Collect order items from cart
         const cartItems = [];
         $(".cart-item").each(function () {
             const itemId = $(this).data("id") || null;
             const name = $(this).find(".product-name").text();
-            const qty = parseInt($(this).find(".qty").val()) || 0;
+            const qty = parseInt($(this).find(".qty").val()) || 1;
             const priceUnit = parseFloat($(this).find(".price").text()) || 0;
             const total = priceUnit * qty;
 
@@ -279,7 +288,6 @@ $(document).ready(() => {
             });
         });
 
-        // Collect summary figures
         const orderSummary = {
             subtotal: parseFloat($("#summarySubtotal").text().replace("$", "")) || 0,
             shippingMethod: $("input[name='shipping']:checked").attr("id") === "freeShipping" ? "Free Shipping" : "Local Pickup/Custom",
@@ -288,7 +296,6 @@ $(document).ready(() => {
             grandTotal: parseFloat($("#summaryTotal").text().replace("$", "")) || 0
         };
 
-        // Form final submission payload
         const submitPayload = {
             registrationDetails: personalData,
             securityDetails: securityData,
@@ -298,125 +305,72 @@ $(document).ready(() => {
 
         console.log("Payload Data: ", submitPayload);
 
-        // Simulate AJAX POST Request
-        $.ajax({
-            url: "https://example.com/api/checkout",
-            method: "POST",
-            contentType: "application/json",
-            data: JSON.stringify(submitPayload),
+        submitCheckout(submitPayload)
+            .done(function (response) {
 
-            success: function (response) {
                 console.log("Data submitted successfully:", response);
-                // Reset form inputs
+
                 $("#wizard")[0].reset();
 
-                // Reset Password fields
                 $("#wizard input[type='password']").val("");
 
-                // Reset Cart quantities to 1
                 $(".qty").val(1);
 
-                renderForm(1);  
-            },
+                renderForm(1);
+            })
+            .fail(function (xhr, status, error) {
 
-            error: function (xhr, status, error) {
                 console.error("Submission failed:", error);
                 console.log(xhr.responseText);
-
-            }
-        });
+            });
     };
 
-        // 2. Field Validation Logic
-    // ==========================================================================
+    // Field Validation Logic
 
-    function validateStep(step) {
+    function validatefeilds() {
         let isValid = true;
 
-        if (step === 1) {
-            const fields = ['firstName', 'lastName', 'email', 'userId', 'country', 'state', 'city', 'phone', 'referenceCoder'];
+        const fields = ['email', 'phone'];
 
-            fields.forEach(function (fieldId) {
-                const $input = $("#" + fieldId);
-                const $container = $input.closest(".input-container");
-                const val = $input.val().trim();
+        fields.forEach(function (fieldId) {
+            const $input = $("#" + fieldId);
+            const $container = $input.closest(".input-container");
+            const $wrapper = $container.parent();
+            const val = $input.val().trim();
 
-                if (val === "") {
+            if (val === "") {
+                $container.addClass("has-error");
+                $container.find(".invalid-feedback-custom").text(getErrorMessage(fieldId, "required"));
+                isValid = false;
+            }
+            else if (fieldId === "email") {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(val)) {
                     $container.addClass("has-error");
-                    $container.find(".invalid-feedback-custom").text(getErrorMessage(fieldId, "required"));
+                    $container.next(".invalid-feedback-custom").text("Please enter a valid email address.");
                     isValid = false;
-                } else if (fieldId === "email") {
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(val)) {
-                        $container.addClass("has-error");
-                        $container.find(".invalid-feedback-custom").text("Please enter a valid email address.");
-                        isValid = false;
-                    } else {
-                        $container.removeClass("has-error");
-                    }
-                } else {
+                }
+                else {
                     $container.removeClass("has-error");
                 }
-            });
-        }
-        else if (step === 2) {
-            const $currPass = $("#currentPassword");
-            const $confCurrPass = $("#confirmCurrentPassword");
-            const $newPass = $("#newPassword");
-            const $confNewPass = $("#confirmNewPassword");
-
-            // Current Password Validation
-            if ($currPass.val().trim() === "") {
-                $currPass.closest(".input-container").addClass("has-error");
-                isValid = false;
-            } else {
-                $currPass.closest(".input-container").removeClass("has-error");
             }
+            else if (fieldId === "phone") {
+                const phoneRegex = /^\d{11}$/;
 
-            // Confirm Current Password Validation
-            if ($confCurrPass.val().trim() === "") {
-                $confCurrPass.closest(".input-container").addClass("has-error");
-                $confCurrPass.closest(".input-container").find(".invalid-feedback-custom").text("Confirming current password is required.");
-                isValid = false;
-            } else if ($confCurrPass.val().trim() !== $currPass.val().trim()) {
-                $confCurrPass.closest(".input-container").addClass("has-error");
-                $confCurrPass.closest(".input-container").find(".invalid-feedback-custom").text("Current passwords must match.");
-                isValid = false;
-            } else {
-                $confCurrPass.closest(".input-container").removeClass("has-error");
+                if (!phoneRegex.test(val)) {
+                    $container.addClass("has-error");
+                    $container.find(".invalid-feedback-custom").text("Please enter a valid 11-digit phone number.");
+                    isValid = false;
+                }
             }
-
-            // New Password Validation
-            if ($newPass.val().trim() === "") {
-                $newPass.closest(".input-container").addClass("has-error");
-                $newPass.closest(".input-container").find(".invalid-feedback-custom").text("New password is required.");
-                isValid = false;
-            } else if ($newPass.val().trim().length < 6) {
-                $newPass.closest(".input-container").addClass("has-error");
-                $newPass.closest(".input-container").find(".invalid-feedback-custom").text("Password must be at least 6 characters.");
-                isValid = false;
-            } else {
-                $newPass.closest(".input-container").removeClass("has-error");
+            else {
+                $container.removeClass("has-error");
             }
-
-            // Confirm New Password Validation
-            if ($confNewPass.val().trim() === "") {
-                $confNewPass.closest(".input-container").addClass("has-error");
-                $confNewPass.closest(".input-container").find(".invalid-feedback-custom").text("Confirming new password is required.");
-                isValid = false;
-            } else if ($confNewPass.val().trim() !== $newPass.val().trim()) {
-                $confNewPass.closest(".input-container").addClass("has-error");
-                $confNewPass.closest(".input-container").find(".invalid-feedback-custom").text("New passwords must match.");
-                isValid = false;
-            } else {
-                $confNewPass.closest(".input-container").removeClass("has-error");
-            }
-        }
-
+        });
         return isValid;
     }
 
-    // Dynamic error message provider
+    // error message
     function getErrorMessage(fieldId, type) {
         const messages = {
             firstName: "First name is required.",
@@ -432,7 +386,7 @@ $(document).ready(() => {
         return messages[fieldId] || "This field is required.";
     }
 
-    // Real-time clearing of error styles on input typing
+    // clearing of error
     $("#wizard input").on("input change", function () {
         const $container = $(this).closest(".input-container");
         if ($container.hasClass("has-error")) {
