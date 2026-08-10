@@ -411,10 +411,7 @@ input::-webkit-inner-spin-button {
     margin: auto;
     margin-bottom: 31px;
 }
-.shipping th, .shippingtd {
-    display: block;
-	text-align: left;
-}
+
 .cart_totals table {
     width: 100%;
     line-height: normal;

@@ -311,15 +311,10 @@ $(document).ready(() => {
                 console.log("Data submitted successfully:", response);
 
                 $("#wizard")[0].reset();
-
-                $("#wizard input[type='password']").val("");
-
-                $(".qty").val(1);
-
                 renderForm(1);
             })
             .fail(function (xhr, status, error) {
-
+                renderForm(1);
                 console.error("Submission failed:", error);
                 console.log(xhr.responseText);
             });
